@@ -18,8 +18,8 @@ sys.path.insert(0, str(src_path))
 # paths - trained models
 results_path = project_root/ "results"
 
-fc_checkpoint = results_path / "fc_fashion_mnist.pth"
-cnn_checkpoint = results_path / "cnn_fashion_mnist.pth"
+fc_checkpoint = results_path / "fc_mnist.pth"
+cnn_checkpoint = results_path / "cnn_mnist.pth"
 
 
 
@@ -38,7 +38,7 @@ device = torch.device(
 
 transform = transforms.ToTensor()
 
-test_dataset = datasets.FashionMNIST(
+test_dataset = datasets.MNIST(
     root = (project_root/ "data"),
     train = False,
     download = True, 
@@ -144,7 +144,7 @@ for i in range(10):
 plt.tight_layout()
 
 plt.savefig(
-    results_path / "fashion_mnist_fc_vs_cnn_comparison.png",
+    results_path / "mnist_fc_vs_cnn_comparison.png",
     dpi = 150, 
     bbox_inches = "tight"
 )
