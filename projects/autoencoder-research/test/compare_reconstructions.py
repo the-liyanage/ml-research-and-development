@@ -97,7 +97,12 @@ fc_output = fc_reconstructed.cpu()
 cnn_output = cnn_reconstructed.cpu()
 
 
-fig, axes = plt.subplots(10, 3, figsize=(8, 20))
+# calculate absolute pixel-wise reconstruction error
+fc_error = torch.abs(original-fc_output)
+cnn_error = torch.abs(original - cnn_output)
+
+
+fig, axes = plt.subplots(10, 5, figsize=(8, 20))
 
 
 for i in range(10):
@@ -113,8 +118,28 @@ for i in range(10):
     axes[i, 2].imshow(cnn_output[i].squeeze(), cmap="gray")
     axes[i, 2].set_title("CNN")
     
-    # Remove axes
-    for j in range(3):
+    # FC absolute error
+    axes[i, 3].imshow(
+        fc_error[i].squeeze(),
+        cmap = "hot",
+        vmin = 0,
+        vmax = 0.5
+        
+    )
+    axes[i, 3].set_title("FC error")
+    
+    
+    # CNN absolute error 
+    axes[i, 4].imshow(
+        cnn_error[i].squeeze(),
+        cmap = "hot",
+        vmin = 0, 
+        vmax = 0.5
+        
+    )
+    axes[i , 4].set_title("CNN error")
+    
+    for j in range(5):
         axes[i, j].axis("off")
 plt.tight_layout()
 
