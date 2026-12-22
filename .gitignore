@@ -2,14 +2,21 @@
 __pycache__/
 *.py[codz]
 *$py.class
+*.pyc
 
 # C extensions
 *.so
 
+# ignore model checkpoints
+*.pth
+*.pt
 
 # Python environments
 .venv/
 venv/
+
+#ignore datasets
+data/
 
 # Python cache
 __pycache__/
@@ -26,8 +33,7 @@ projects/*/data/
 *.pt
 *.ckpt
 
-# Generated experiment outputs
-projects/*/results/
+
 
 # OS files
 .DS_Store
