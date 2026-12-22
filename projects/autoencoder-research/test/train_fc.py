@@ -27,7 +27,7 @@ device = torch.device(
 transform = transforms.ToTensor()
 
 # load MNIST training dataset
-dataset = datasets.MNIST(
+dataset = datasets.FashionMNIST(
     root="projects/autoencoder-research/data",
     train=True,
     transform=transform,
@@ -57,7 +57,7 @@ optimizer = torch.optim.Adam(
 num_epochs = 20
 
 # load MNIST test dataset
-test_dataset = datasets.MNIST(
+test_dataset = datasets.FashionMNIST(
     root="projects/autoencoder-research/data",
     train=False,
     transform=transform,
@@ -133,7 +133,7 @@ results_dir.mkdir(parents=True, exist_ok=True)
 
 torch.save(
     model.state_dict(),
-    results_dir / "fc_mnist.pth"
+    results_dir / "fc_fashion_mnist.pth"
 )
 
 print("Model saved successfully!")
@@ -168,7 +168,7 @@ for i in range(8):
 plt.tight_layout()
 
 plt.savefig(
-    results_dir / "fc_mnist_reconstructions.png",
+    results_dir / "fc_fashion_mnist_reconstructions.png",
     dpi=150,
     bbox_inches="tight"
 )
