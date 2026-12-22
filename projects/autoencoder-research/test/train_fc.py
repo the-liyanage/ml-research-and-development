@@ -26,7 +26,7 @@ device = torch.device(
 # dataset transformation
 transform = transforms.ToTensor()
 
-# load MNIST training dataset
+# load Fahion/MNIST training dataset
 dataset = datasets.FashionMNIST(
     root="projects/autoencoder-research/data",
     train=True,
@@ -56,7 +56,7 @@ optimizer = torch.optim.Adam(
 # number of epochs
 num_epochs = 20
 
-# load MNIST test dataset
+# load Fashion/MNIST test dataset
 test_dataset = datasets.FashionMNIST(
     root="projects/autoencoder-research/data",
     train=False,
