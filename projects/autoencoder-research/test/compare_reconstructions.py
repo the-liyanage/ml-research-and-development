@@ -69,6 +69,19 @@ cnn_model.load_state_dict(
     torch.load(cnn_checkpoint, map_location=device, weights_only=True)
 )
 
+fc_parameters = sum(
+    p.numel() for p in fc_model.parameters()
+    if p.requires_grad
+)
+
+cnn_parameters = sum(
+    p.numel() for p in cnn_model.parameters()
+    if p.requires_grad
+)
+
+print("FC parameters:", fc_parameters)
+print("CNN parameters:", cnn_parameters)
+
 fc_model.eval()
 cnn_model.eval()
 
