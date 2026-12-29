@@ -17,7 +17,7 @@ from models.fc_autoencoder import FCAutoencoder
 
 
 # Configuration
-EPOCHS = 50
+EPOCHS = 20
 LEARNING_RATE = 0.001
 CHECKPOINT_PATH = PROJECT_ROOT / "checkpoints" / "fc_cifar10_latest.pth"
 
